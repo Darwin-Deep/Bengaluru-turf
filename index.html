@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h1>Experience Sports Like <br><span style="color: var(--primary);">Never Before.</span></h1>
+    <p>Book your premium turf in seconds. Real-time availability, glass-smooth experience.</p>
+</section>
+
+<div class="cards-container">
+    <!-- Cricket Card -->
+    <div class="card glass">
+        <h3>Cricket</h3>
+        <p>Professional pitch with high-intensity floodlights.</p>
+        <ul class="facilities">
+            <li>✨ Premium Artificial Turf</li>
+            <li>💡 HD Floodlights</li>
+            <li>🏏 Practice Nets Available</li>
+            <li>🚿 Changing Rooms</li>
+        </ul>
+        <a href="{{ url_for('booking', sport='Cricket') }}" class="btn btn-primary">Book Now</a>
+    </div>
+
+    <!-- Football Card -->
+    <div class="card glass">
+        <h3>Football</h3>
+        <p>FIFA standard 5-a-side and 7-a-side grounds.</p>
+        <ul class="facilities">
+            <li>⚽ 5G Shock-Absorbent Grass</li>
+            <li>🥅 High-Impact Goal Posts</li>
+            <li>👟 Boot Cleaning Station</li>
+            <li>🧊 Hydration Zone</li>
+        </ul>
+        <a href="{{ url_for('booking', sport='Football') }}" class="btn btn-primary">Book Now</a>
+    </div>
+</div>
+{% endblock %}

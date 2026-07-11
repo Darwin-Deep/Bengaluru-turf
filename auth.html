@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-form glass">
+    <h2 style="text-align: center; margin-bottom: 2rem;">
+        {% if mode == 'login' %} Welcome Back {% else %} Create Account {% endif %}
+    </h2>
+
+    <form action="{{ url_for('login' if mode == 'login' else 'register') }}" method="POST">
+        {% if mode == 'register' %}
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+            <label>Gender</label>
+            <select name="gender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" required placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+            <label>Account Type</label>
+            <select name="role">
+                <option value="user">User (Book a Turf)</option>
+                <option value="owner">Owner (Manage Turf)</option>
+            </select>
+        </div>
+        {% endif %}
+
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" required placeholder="name@example.com">
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" required placeholder="••••••••">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+            {% if mode == 'login' %} Sign In {% else %} Register {% endif %}
+        </button>
+    </form>
+
+    <p style="text-align: center; margin-top: 1.5rem; color: var(--text-dim);">
+        {% if mode == 'login' %}
+            Don't have an account? <a href="{{ url_for('register') }}" style="color: var(--primary);">Register</a>
+        {% else %}
+            Already have an account? <a href="{{ url_for('login') }}" style="color: var(--primary);">Login</a>
+        {% endif %}
+    </p>
+</div>
+{% endblock %}

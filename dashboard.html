@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero" style="padding: 2rem 0; text-align: left;">
+    <h1>Welcome, <span style="color: var(--primary);">{{ current_user.name }}</span></h1>
+    <p>Track your upcoming games and booking history.</p>
+</section>
+
+<div class="glass" style="padding: 2rem;">
+    <h3>Your Bookings</h3>
+    {% if bookings %}
+    <table class="dashboard-table">
+        <thead>
+            <tr>
+                <th>Sport</th>
+                <th>Slot Timing</th>
+                <th>Booked On</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ b.sport }}</td>
+                <td>{{ b.slot_time }}</td>
+                <td>{{ b.created_at.strftime("%d %b, %Y") }}</td>
+                <td><span style="color: #4ade80;">Confirmed</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="margin-top: 1rem; color: var(--text-dim);">No bookings found. <a href="{{ url_for('index') }}" style="color: var(--primary);">Book now</a></p>
+    {% endif %}
+</div>
+{% endblock %}

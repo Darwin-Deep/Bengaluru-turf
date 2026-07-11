@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero" style="padding: 2rem 0; text-align: left;">
+    <h1>Owner <span style="color: var(--primary);">Dashboard</span></h1>
+    <p>Monitor all turf bookings and slot status across both games.</p>
+</section>
+
+<div class="glass" style="padding: 2rem;">
+    <div style="display: flex; gap: 2rem; margin-bottom: 2rem;">
+        <div class="glass" style="flex: 1; padding: 1.5rem; text-align: center;">
+            <h4 style="color: var(--text-dim);">Total Bookings</h4>
+            <p style="font-size: 2rem; font-weight: 800;">{{ bookings|length }}</p>
+        </div>
+        <div class="glass" style="flex: 1; padding: 1.5rem; text-align: center;">
+            <h4 style="color: var(--text-dim);">Revenue (Est)</h4>
+            <p style="font-size: 2rem; font-weight: 800; color: var(--primary);">₹ {{ bookings|length * 1200 }}</p>
+        </div>
+    </div>
+
+    <h3>Recent Transactions</h3>
+    {% if bookings %}
+    <table class="dashboard-table">
+        <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Sport</th>
+                <th>Slot Timing</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ b.user.name }}</td>
+                <td>{{ b.user.phone }}</td>
+                <td>{{ b.sport }}</td>
+                <td>{{ b.slot_time }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="margin-top: 1rem; color: var(--text-dim);">No bookings yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

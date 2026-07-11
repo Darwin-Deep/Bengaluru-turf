@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero" style="padding: 2rem 0;">
+    <h1>Book <span style="color: var(--primary);">{{ sport }}</span> Slot</h1>
+    <p>Choose a timing that works for you. All timings are in IST.</p>
+</section>
+
+<div class="glass" style="padding: 2rem;">
+    <form action="{{ url_for('booking', sport=sport) }}" method="POST">
+        <div class="slots-grid">
+            {% for slot in slots %}
+            <label class="slot {{ slot.status }}">
+                <input type="radio" name="slot_time" value="{{ slot.time }}" 
+                       {% if slot.status != 'available' %} disabled {% endif %} required>
+                <span>{{ slot.display }}</span>
+                <br>
+                <small style="font-size: 0.7rem; color: var(--text-dim);">
+                    {% if slot.status == 'past' %} Past {% elif slot.status == 'booked' %} Booked {% else %} Available {% endif %}
+                </small>
+            </label>
+            {% endfor %}
+        </div>
+
+        <div style="margin-top: 3rem; text-align: center;">
+            <button type="submit" class="btn btn-primary" id="book-btn">Confirm Booking</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Simple client side validation to ensure button is enabled only when slot selected
+    const radios = document.querySelectorAll('input[name="slot_time"]');
+    const btn = document.getElementById('book-btn');
+    
+    radios.forEach(r => {
+        r.addEventListener('change', () => {
+            btn.classList.add('pulse'); // Subtle feedback
+        });
+    });
+</script>
+{% endblock %}
